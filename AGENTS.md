@@ -6,6 +6,14 @@ XiaoZhi is an ESP-IDF C/C++ voice-assistant firmware supporting many chips, boar
 
 Use the ESP-IDF `release/v6.1` branch when possible. The minimum supported SDK is ESP-IDF v6.0.1. IDF 5.x is not supported.
 
+## Context and File Access
+
+- Read `.codexignore` before repository discovery, searches, or file reads. Apply its gitignore-style exclusions explicitly; do not assume tools enforce this file automatically.
+- Excluded generated/vendor files and binary assets are outside routine context. Inspect only the specific files needed when the user's task explicitly requires them; avoid broad scans of excluded directories.
+- Do not read credential values, private keys, or secret environment files. Use example files or variable names when configuration context is needed.
+- Keep `sdkconfig.defaults*`, board `config.json`/`config.h`, component manifests, dependency lockfiles, partition CSVs, source code, tests, and documentation available. Read only task-relevant boards and locales.
+- These exclusions guide agent behavior; they are not a filesystem security boundary. Existing rules against manually editing generated/vendor output still apply.
+
 ## Architecture
 
 - `main/application.*`: main event loop, protocol lifecycle, and high-level behavior.

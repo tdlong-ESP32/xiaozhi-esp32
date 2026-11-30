@@ -1,0 +1,79 @@
+# Repository context exclusions for coding agents.
+# Apply explicitly through AGENTS.md; automatic tool enforcement is not assumed.
+# Gitignore-style patterns: directories exclude their entire subtree.
+# These are reading/search defaults, not filesystem access controls.
+
+# Local credentials and shell environment. Do not read secret values.
+.env
+.env.*
+!.env.example
+!.env.sample
+secrets/
+secrets.yaml
+secrets.yml
+*.key
+*.pem
+*.p12
+*.pfx
+.zshrc
+
+# Version-control internals and local IDE/system state.
+.git/
+.vscode/
+.idea/
+.clangd
+.DS_Store
+
+# Generated builds, downloaded/vendor components, and release output.
+build/
+build_*/
+build-*/
+components/
+managed_components/
+releases/
+dist/
+tmp/
+.cache/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+*.pyo
+*.log
+
+# Generated configuration/headers. Keep sdkconfig.defaults* available.
+/sdkconfig
+/sdkconfig.old
+/main/assets/lang_config.h
+mmap_generate_*.h
+
+# Compiled output and archives.
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.so
+*.dylib
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Binary media/assets: inspect only when directly relevant to the task.
+# Keep source files, manifests, scripts, partition CSVs, and docs available.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.ico
+*.ogg
+*.wav
+*.mp3
+*.mp4
+*.ttf
+*.otf
+*.pdf
